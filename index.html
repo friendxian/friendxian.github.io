@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Xian Feng - Homepage</title>
+
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Xian Feng, a master’s student at Beijing Normal University studying land use change and environmental policy.">
+  <meta name="keywords" content="Xian Feng, Beijing Normal University, GIS, land use change, environmental policy, GeoAI">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Xian Feng">
+  <meta property="og:description" content="Cartography and GIS at Beijing Normal University">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="assets/img/xf.svg" type="image/svg+xml">
+
+  <!-- Apply the saved theme before first paint to avoid a light/dark flash -->
+  <script>
+    (function() {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/theme-luka.css">
+  <link rel="stylesheet" href="assets/css/profile.css">
+</head>
+
+<body id="top" class="theme-luka">
+
+  <!-- Top Navigation Bar -->
+  <nav class="top-nav">
+    <div class="nav-container">
+      <div class="nav-left">
+        <a href="#top">Home</a>
+      </div>
+      <div class="nav-right">
+        <a class="nav-link" href="mailto:xianfeng@mail.bnu.edu.cn">Email</a>
+        <a class="nav-link" href="assets/cv/Xian-Feng-CV.pdf" target="_blank" rel="noopener">CV</a>
+        <button id="themeToggle" class="theme-toggle" title="Toggle theme" aria-label="Toggle theme">
+          <i class="fa-solid fa-moon"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M21 14.6A10 10 0 0 1 9.4 3a9.4 9.4 0 1 0 11.6 11.6Z"/></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="wrapper">
+    <!-- Sidebar / Header -->
+    <header class="sidebar">
+      <div class="profile-card">
+        <div class="image avatar"><img src="assets/img/xf.svg" alt="XF" width="200" height="200"></div>
+        <h1 class="site-name">Xian Feng</h1>
+        <p class="site-tagline">
+          <span>M.S. Student in Cartography &amp; GIS</span>
+          <span>Beijing Normal University</span>
+        </p>
+
+        <div class="social-icons">
+          <a href="mailto:xianfeng@mail.bnu.edu.cn" title="Email" aria-label="Email Xian Feng"><svg class="icon mail" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 8 6a2 2 0 0 0 2 0l8-6"/></svg></a>
+          <a href="assets/cv/Xian-Feng-CV.pdf" title="Curriculum vitae" aria-label="View CV (PDF)" target="_blank" rel="noopener"><svg class="icon file" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 0v6h6M8 12h8m-8 4h6"/></svg></a>
+          <a href="https://doi.org/10.6084/m9.figshare.29590499" title="Land use projections on Figshare" aria-label="Land use projections on Figshare" target="_blank" rel="noopener"><svg class="icon data" aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg></a>
+        </div>
+      </div>
+
+      <!-- Section nav: each link must match the id of a .section below -->
+      <nav class="side-nav" aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#publications">Publications</a>
+        <a href="#awards">Awards</a>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <section class="content">
+
+      <!-- About Me -->
+      <div class="section" id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="section-body">
+          <p>Hi, I’m <strong>Xian Feng</strong>, a master’s student in Cartography and GIS at <a href="https://english.bnu.edu.cn/">Beijing Normal University</a>. I work with <a href="https://faculty.bnu.edu.cn/peichao/zh_CN/index.htm">Prof. Peichao Gao</a> at the Center for GeoData and Analysis.</p>
+
+          <p>I use geospatial models to project land use change and multilingual text analysis to compare national policies on plastic pollution. I’m interested in how environmental policies shape landscapes and affect people and ecosystems.</p>
+
+          <p>For my master’s thesis, I’m developing a way to turn regional estimates of land demand into detailed maps of where land use is likely to change.</p>
+
+          <p class="opportunity-note">For questions about my work or potential collaborations, feel free to email me at <a href="mailto:xianfeng@mail.bnu.edu.cn">xianfeng@mail.bnu.edu.cn</a>.</p>
+
+          <div class="cv-row">
+            <a class="btn-cv" href="assets/cv/Xian-Feng-CV.pdf" download="Xian-Feng-CV.pdf"><svg class="icon cv" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 0v6h6M12 10v8m-3-3 3 3 3-3"/></svg> Download my CV</a>
+            <span class="cv-updated">Updated December 2026</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Education -->
+      <div class="section" id="education">
+        <h2 class="section-title">Education</h2>
+        <div class="section-body">
+          <div class="exp-list">
+            <div class="experience-item">
+              <img src="assets/img/bnu.svg" alt="" class="institution-logo" width="48" height="48">
+              <div class="experience-content">
+                <p class="exp-title">Beijing Normal University</p>
+                <p class="exp-detail">M.S. in Cartography and Geographic Information System</p>
+                <p class="exp-period">2024 – 2027 (expected)</p>
+              </div>
+            </div>
+            <div class="experience-item">
+              <img src="assets/img/nnu.png" alt="" class="institution-logo" width="48" height="48">
+              <div class="experience-content">
+                <p class="exp-title">Nanjing Normal University</p>
+                <p class="exp-detail">B.S. in Marine Resources and Environment</p>
+                <p class="exp-period">2020 – 2024</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Experience -->
+      <div class="section" id="experience">
+        <h2 class="section-title">Experience</h2>
+        <div class="section-body">
+          <div class="exp-list timeline collapsed" id="expList">
+            <div class="experience-item">
+              <img src="assets/img/bnu.svg" alt="" class="institution-logo" width="48" height="48">
+              <div class="experience-content">
+                <p class="exp-title">Center for GeoData and Analysis, Beijing Normal University</p>
+                <p class="exp-detail">Graduate research on land use change and environmental policy</p>
+                <p class="exp-period">Dec 2024 – Present</p>
+              </div>
+            </div>
+            <div class="exp-more" id="expMore">
+              <div class="exp-more-inner">
+            <div class="experience-item">
+              <img src="assets/img/sg.svg" alt="" class="institution-logo company" width="48" height="48">
+              <div class="experience-content">
+                <p class="exp-title">State Grid Electric Power Engineering Research Institute Co., Ltd.</p>
+                <p class="exp-detail">GIS development for pumped storage power station site assessment</p>
+                <p class="exp-period">Feb 2025 – Present</p>
+              </div>
+            </div>
+            <div class="experience-item">
+              <img src="assets/img/bnu.svg" alt="" class="institution-logo" width="48" height="48">
+              <div class="experience-content">
+                <p class="exp-title">Beijing Normal University</p>
+                <p class="exp-detail">Teaching Assistant, Introduction to Geographic Science</p>
+                <p class="exp-period">Sep 2025 – Jan 2026</p>
+              </div>
+            </div>
+              </div>
+            </div>
+          </div>
+
+          <button class="exp-toggle" id="expToggle" type="button" aria-expanded="false" aria-controls="expMore">
+            <span class="exp-toggle-label">Show more</span>
+            <i><svg class="icon down" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7" stroke-width="2.4"/></svg></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Projects -->
+      <div class="section" id="projects">
+        <h2 class="section-title">Projects</h2>
+        <div class="section-body">
+          <div class="project-grid">
+            <div class="project-card featured">
+              <div class="project-head">
+                <a class="project-title" href="https://doi.org/10.1038/s41597-025-06411-9" target="_blank" rel="noopener">Land Use and Land Cover Projections for China</a>
+                <a class="star-chip" href="https://doi.org/10.6084/m9.figshare.29590499" target="_blank" rel="noopener" aria-label="Open dataset on Figshare"><svg class="icon data" aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg> Data</a>
+              </div>
+              <p class="project-desc">I combined historical HILDA+ maps with projected land demand to model land use across China at 1&nbsp;km resolution. Our maps cover every decade from 2020 to 2100 under a 1.5&nbsp;°C climate scenario.</p>
+            </div>
+            <div class="project-card">
+              <div class="project-head"><span class="project-name">Global Plastics Policy</span></div>
+              <p class="project-desc">I compiled 531 policies in 40 languages from 159 countries and territories. I compare domestic priorities with national positions in global plastics treaty negotiations.</p>
+            </div>
+            <div class="project-card">
+              <div class="project-head"><span class="project-name">Earth Science Research Trends</span></div>
+              <p class="project-desc">I used topic modeling to trace shifts in research priorities across 323,193 conference papers presented at EGU and AGU meetings over a decade.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Publications -->
+      <div class="section" id="publications">
+        <h2 class="section-title">Selected Publications</h2>
+        <div class="section-body">
+          <div class="publications">
+            <ol class="bibliography">
+
+              <li>
+                <div class="pub-content">
+                  <div class="title">1 km HILDA+ based land cover/use map time series of China under 1.5&nbsp;°C climate of this century</div>
+                  <div class="author">Yifan Gao, <strong>Xian Feng</strong>, Changqing Song, Yuanhui Wang, Sijing Ye, Min Zhao, Delin Fang, and Peichao Gao</div>
+                  <div class="links">
+                    <span class="venue-badge">Scientific Data 2026</span>
+                    <a href="https://doi.org/10.1038/s41597-025-06411-9" target="_blank" rel="noopener"><svg class="icon file" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 0v6h6M8 12h8m-8 4h6"/></svg>Paper</a>
+                    <a href="https://doi.org/10.6084/m9.figshare.29590499" target="_blank" rel="noopener"><svg class="icon data" aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg>Data</a>
+                    <a href="https://github.com/gaoyifan2021/Land-N2N-v1" target="_blank" rel="noopener"><svg class="icon code" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 7 1 12l5 5m12-10 5 5-5 5M15 3 9 21"/></svg>Model code</a>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div class="pub-content">
+                  <div class="title">A Review of Multi-Objective Optimization-Based Site Selection for Power Plants: Principles and Methods</div>
+                  <div class="author">Liu Yang, Siteng Zhao, Peichao Gao, <strong>Xian Feng</strong>, and Chengwei Guo</div>
+                  <div class="links">
+                    <span class="venue-badge">Applied Sciences 2026</span>
+                    <a href="https://doi.org/10.3390/app16136727" target="_blank" rel="noopener"><svg class="icon file" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 0v6h6M8 12h8m-8 4h6"/></svg>Paper</a>
+                  </div>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- Awards -->
+      <div class="section" id="awards">
+        <h2 class="section-title">Awards</h2>
+        <div class="section-body">
+          <div class="awards-grid">
+            <div class="award-item">
+              <span class="award-icon" aria-hidden="true">🏅</span>
+              <div class="award-text"><strong>First-Class Academic Scholarship</strong>, Beijing Normal University, twice (2024–2026)</div>
+            </div>
+            <div class="award-item">
+              <span class="award-icon" aria-hidden="true">🎓</span>
+              <div class="award-text"><strong>Outstanding Graduate</strong>, Nanjing Normal University (2024)</div>
+            </div>
+            <div class="award-item">
+              <span class="award-icon" aria-hidden="true">🎤</span>
+              <div class="award-text"><strong>Commencement Speaker</strong>, College of Marine Science and Engineering, Nanjing Normal University (2024)</div>
+            </div>
+            <div class="award-item">
+              <span class="award-icon" aria-hidden="true">🏅</span>
+              <div class="award-text"><strong>Outstanding Academic Scholarship</strong>, Nanjing Normal University, seven times (2020–2024)</div>
+            </div>
+            <div class="award-item">
+              <span class="award-icon" aria-hidden="true">🏆</span>
+              <div class="award-text"><strong>Third Prize</strong>, Esri-Cup Chinese College Students GIS Software Development Contest (2022)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <footer class="site-footer">
+      <p>
+        &copy; 2026 Xian Feng. All rights reserved.
+        <br>
+        <span class="template-credit"><a href="https://github.com/wzsyyh/luka-homepage-template">Luka Homepage Template</a> by <a href="https://wzsyyh.github.io/">Yuheng Yang</a></span>
+      </p>
+    </footer>
+  </div>
+
+  <script src="assets/js/theme.js"></script>
+  <script>
+    (function() {
+      // Intersection Observer for fade-in animations
+      const sections = document.querySelectorAll('.section');
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+
+        sections.forEach(function(el) {
+          observer.observe(el);
+        });
+      } else {
+        sections.forEach(function(el) {
+          el.classList.add('visible');
+        });
+      }
+
+      // Experience: only the latest entry is shown until expanded
+      const expList = document.getElementById('expList');
+      const expToggle = document.getElementById('expToggle');
+      if (expList && expToggle) {
+        const expLabel = expToggle.querySelector('.exp-toggle-label');
+        const expHiddenCount = expList.querySelectorAll('.exp-more .experience-item').length;
+
+        function setExpanded(expanded) {
+          expList.classList.toggle('collapsed', !expanded);
+          expToggle.setAttribute('aria-expanded', expanded);
+          expLabel.textContent = expanded ? 'Show less' : 'Show ' + expHiddenCount + ' more';
+        }
+
+        setExpanded(false);
+        expToggle.addEventListener('click', () => {
+          setExpanded(expList.classList.contains('collapsed'));
+        });
+      }
+
+      // Sidebar nav: highlight the section currently being read
+      const navLinks = Array.from(document.querySelectorAll('.side-nav a'));
+      const navTargets = navLinks.map((a) => document.querySelector(a.getAttribute('href')));
+      let ticking = false;
+
+      function updateActiveNav() {
+        ticking = false;
+        let current = 0;
+        navTargets.forEach((el, i) => {
+          if (el && el.getBoundingClientRect().top <= 140) current = i;
+        });
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+          const chosen = navTargets.findIndex(el => '#' + el.id === location.hash && el.getBoundingClientRect().top >= 56);
+          current = chosen >= 0 ? chosen : navTargets.length - 1;
+        }
+        navLinks.forEach((a, i) => a.classList.toggle('active', i === current));
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateActiveNav);
+        }
+      }, { passive: true });
+      window.addEventListener('hashchange', updateActiveNav);
+      window.addEventListener('resize', updateActiveNav);
+      updateActiveNav();
+
+    })();
+  </script>
+
+</body>
+
+</html>

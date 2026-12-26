@@ -1,0 +1,35 @@
+/* Small additions for Xian's content. Luka's original stylesheet is unchanged. */
+body.theme-luka #education .exp-list{gap:23px}
+body.theme-luka .social-icons a svg{width:19px;height:19px}
+body.theme-luka .icon{display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:1.06em;height:1.06em}
+body.theme-luka i{display:inline-block;font-style:normal}
+body.theme-luka .theme-toggle i{display:flex;font-size:18px}
+.theme-toggle .fa-sun .moon,.theme-toggle .fa-moon .sun{display:none}
+body.theme-luka .section-body .project-name{font-weight:600;font-size:16px;color:var(--luka-heading)}
+body.theme-luka .project-card:not(:has(a)):hover{transform:none;border-color:var(--luka-hairline);box-shadow:none}
+body.theme-luka .section-body .exp-toggle{font-size:13px}
+body.theme-luka .institution-logo{border-radius:50%}
+body.theme-luka .institution-logo.company{object-position:left center;object-fit:cover;border-radius:50%}
+[data-theme="dark"] body.theme-luka .institution-logo{background:#fff}
+body.theme-luka .section-body .opportunity-note a{overflow-wrap:anywhere}
+body.theme-luka .experience-content .exp-detail{line-height:1.55}
+body.theme-luka .section-body .exp-title{line-height:1.45}
+body.theme-luka .section-body .exp-detail{margin-top:3px}
+body.theme-luka .section-body a.project-title{line-height:1.4}
+body.theme-luka .social-icons{gap:12px}
+body.theme-luka .section-body a.btn-cv{min-height:24px}
+body.theme-luka .links svg{flex:none}
+@media(max-width:600px){
+  body.theme-luka .exp-period{margin-top:3px}
+  body.theme-luka .exp-toggle{min-height:34px}
+}
+@media(prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+}
+@media print{
+  html.js body.theme-luka .section{opacity:1;transform:none}
+  body.theme-luka .sidebar{display:none}
+  body.theme-luka .content{margin:0;padding:0}
+  body.theme-luka .top-nav{display:none}
+  body.theme-luka .section{break-inside:avoid}
+}
