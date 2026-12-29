@@ -1,0 +1,72 @@
+/* Visits uses the same palette and type as the rest of the homepage. */
+#visits {font-variant-numeric:tabular-nums;margin-bottom:0;--dot:#b1502d;--map-text:#573320}
+[data-theme=dark] #visits {--dot:#ff9a6c;--map-text:#ffe4d1}
+#visits button {appearance:none;cursor:pointer;background:none;border:0;padding:0;font:inherit;color:inherit}
+#visits .visit-head {display:flex;align-items:center;gap:12px;margin-bottom:24px}
+#visits h2 {margin:0;font:inherit}
+.visit-sample,.visit-period {font:500 12px/1.45 var(--luka-font-sans);letter-spacing:0;color:var(--luka-secondary)}
+.visit-sample {font-weight:400;font-style:italic}
+.visit-period {margin-left:auto;display:flex;gap:3px}
+#visits .visit-period button {border-radius:6px;padding:6px 10px}
+#visits .visit-period button[aria-pressed=true], #visits .visit-period button:hover {background:var(--luka-accent-soft);color:var(--luka-accent-text)}
+.visit-map {position:relative;aspect-ratio:1000/412;isolation:isolate}
+.visit-map img,.visit-map svg {display:block;position:absolute;inset:0;width:100%;height:100%}
+.visit-map img {opacity:.77;filter:saturate(.75)}
+[data-theme=dark] .visit-map img {opacity:.86;filter:invert(1) sepia(.5) brightness(1.6)}
+.visit-map g {cursor:pointer}
+.visit-map .dot {fill:var(--dot);fill-opacity:.81;stroke:var(--luka-bg);stroke-width:1.8;transition:fill-opacity .15s}
+.visit-map text {font:500 18px var(--luka-font-sans);fill:var(--map-text);paint-order:stroke;stroke-width:4.5;stroke:var(--luka-bg);stroke-linejoin:round}
+.visit-map tspan {font-weight:700;fill:var(--luka-accent-text)}
+.visit-map g.active .dot,.visit-map g:focus-visible .dot {fill-opacity:1;stroke:var(--map-text);stroke-width:2}
+.visit-map g.active text {opacity:0}
+.visit-map g:focus-visible {outline:none}
+.visit-tip {position:absolute;z-index:2;pointer-events:none;background:var(--luka-heading);color:var(--luka-bg);font-size:12px;line-height:1.5;padding:5px 10px;border-radius:5px;white-space:nowrap;transform:translate(-50%,-100%)}
+.visit-stats {display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;margin:22px 0 16px;padding:16px 0 18px;border-block:1px solid var(--luka-hairline)}
+.visit-totals {font-family:var(--luka-font-serif);font-size:21px;line-height:1.35;color:var(--luka-heading)}
+.visit-totals strong {font-weight:600;color:var(--luka-accent-text);font-size:1.14em}
+.visit-totals small {display:block;font:400 14px/1.6 var(--luka-font-sans);margin-top:3px}
+.visit-totals small b {font-weight:600}
+.visit-totals time {display:block;font:400 12px/1.6 var(--luka-font-sans);color:var(--luka-secondary);margin-top:6px}
+.visit-chart-head, .visit-bottom {display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;color:var(--luka-secondary)}
+.visit-chart-head output {color:var(--luka-accent-text);font-weight:500}
+.visit-bars {display:flex;gap:4px;height:70px;margin-top:4px}
+#visits .visit-bars button {flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;font-size:10px;color:var(--luka-secondary);min-width:0}
+.visit-bars i {display:block;background:var(--luka-accent);border-radius:2px 2px 0 0;opacity:.63;width:min(100%,29px);margin-bottom:4px}
+.visit-bars button:last-child i,.visit-bars button:hover i,.visit-bars button:focus-visible i {opacity:1}
+.visit-ranks {display:grid;grid-template-columns:1fr 1fr;gap:1px 28px}
+#visits .visit-ranks button {display:grid;grid-template-columns:43% 1fr 30px;align-items:center;gap:8px;text-align:left;font-size:13px;padding:5px 0;line-height:1.5}
+#visits .visit-ranks button[hidden] {display:none}
+.visit-ranks i {height:5px;border-radius:4px;background:var(--luka-accent-soft)}
+.visit-ranks i:after {content:'';display:block;width:var(--share);min-width:3px;background:var(--luka-accent);border-radius:inherit;height:100%}
+.visit-ranks b {text-align:right;font-weight:500}
+#visits .visit-ranks button.active, #visits .visit-bottom button {color:var(--luka-accent-text)}
+.visit-ranks button.active i:after {background:var(--dot)}
+.visit-bottom {margin-top:10px;flex-wrap:wrap}
+#visits .visit-bottom a {color:var(--luka-secondary);font-size:11px}
+#visits .visit-bottom :is(button,a):hover {text-decoration:underline}
+@media(min-width:1081px) {
+  body.theme-luka .side-nav {padding-top:12px;margin-top:18px}
+  body.theme-luka .side-nav a {padding-block:4px}
+}
+@media(max-width:660px){
+  .visit-stats {grid-template-columns:1fr;gap:14px;margin-top:14px}
+  .visit-ranks {grid-template-columns:1fr}
+  #visits .visit-ranks button {grid-template-columns:125px 1fr 32px;padding-block:6px}
+  .visit-map text {font-size:26px;stroke-width:6px}
+  .visit-map g:nth-child(n+4) text {display:none}
+  #visits .visit-head {gap:8px;margin-bottom:16px;flex-wrap:wrap}
+  .visit-sample {font-size:11px}
+  #visits .visit-period button {padding:7px 8px}
+  .visit-stats .visit-totals {font-size:20px}
+}
+
+#visits [hidden] {display:none!important}
+#visits .visit-ranks span {overflow-wrap:anywhere}
+#visits .visit-map g:focus {outline:none}
+#visits .visit-sample {font-style:normal}
+#visits .visit-bars {overflow-x:auto}
+#visits .visit-bars button {min-width:21px}
+#visits .visit-chart {min-width:0}
+#visits .visit-bottom a:last-child {margin-left:auto}
+#visits .visit-bottom {gap:8px 16px}
+#visits .visit-head {flex-wrap:wrap}

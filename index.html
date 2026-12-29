@@ -31,6 +31,17 @@
   <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/theme-luka.css">
   <link rel="stylesheet" href="assets/css/profile.css">
+  <link rel="stylesheet" href="assets/css/visits.css">
+  <script defer src="assets/js/visits.js"></script>
+  <script>
+    if (location.hostname === 'friendxian.github.io') {
+      const tracker = document.createElement('script');
+      tracker.dataset.goatcounter = 'https://friendxian.goatcounter.com/count';
+      tracker.async = true;
+      tracker.src = 'https://gc.zgo.at/count.js';
+      document.head.appendChild(tracker);
+    }
+  </script>
   <style>
     /* Project cards and the shared, centered project dialog. */
     html {scrollbar-gutter:stable}
@@ -218,6 +229,7 @@
         <a href="#projects">Projects</a>
         <a href="#publications">Publications</a>
         <a href="#awards">Selected Honors</a>
+        <a href="#visits">Visitor map</a>
       </nav>
     </header>
 
@@ -557,6 +569,35 @@
           </div>
         </div>
       </div>
+
+      <section class="section" id="visits" aria-labelledby="visits-title">
+        <div class="section-title visit-head">
+          <h2 id="visits-title">Visitor map</h2>
+          <span class="visit-sample" role="status">Waiting for statistics</span>
+          <div hidden class="visit-period" role="group" aria-label="Visit period">
+            <button type="button" aria-pressed="true">All time</button>
+            <button type="button" aria-pressed="false">Last 7 days</button>
+          </div>
+        </div>
+        <div class="visit-map">
+          <img src="assets/img/visits-relief.webp" loading="lazy" alt="" width="2160" height="889">
+          <svg viewBox="0 0 1000 412" role="group" aria-label="Visits by country or region"></svg>
+          <output class="visit-tip" hidden></output>
+        </div>
+        <div class="visit-stats" hidden>
+          <div class="visit-totals" aria-live="polite"></div>
+          <div class="visit-chart">
+            <div class="visit-chart-head"><span></span><output></output></div>
+            <div class="visit-bars"></div>
+          </div>
+        </div>
+        <div class="visit-ranks" id="visit-rows"></div>
+        <div class="visit-bottom">
+          <button type="button" hidden aria-expanded="false" aria-controls="visit-rows"></button>
+          <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Relief map by Natural Earth</a>
+          <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">Analytics by GoatCounter</a>
+        </div>
+      </section>
 
     </section>
 
