@@ -20,9 +20,12 @@ def fetch(route, start, end, **extra):
     token = os.environ.get('GOATCOUNTER_TOKEN', '').strip()
     if not token:
         raise SystemExit("Set the GOATCOUNTER_TOKEN repository secret first.")
-    req = Request(API+route+'?'+urlencode(query), headers={
+    print(f"Reading stats/{route} {start} to {end}", flush=True)
+    headers={
         'Authorization':'Bearer '+token, 'Content-Type':'application/json',
-        'Accept':'application/json', 'User-Agent':'friendxian-visitor-map/1.0'})
+        'Accept':'application/json', 'User-Agent':'friendxian-visitor-map/1.1'}
+    req = Request(API+route+'?'+urlencode(query, safe=':'), headers=headers)
+    alternate=False
     for attempt in range(3):
         time.sleep([0.4, 3, 10][attempt])
         try:
@@ -32,6 +35,25 @@ def fetch(route, start, end, **extra):
                 raise ValueError('Unexpected GoatCounter response')
             return data
         except HTTPError as error:
+            kind = error.headers.get_content_type()
+            print(f"stats/{route} HTTP {error.code} ({kind})", flush=True)
+            if error.code==404:
+                if not alternate and attempt < 2:
+                    alternate=True
+                    print("Retrying with UTC dates only",flush=True)
+                    query.update(start=start.isoformat(),end=end.isoformat())
+                    req=Request(API+route+'?'+urlencode(query),headers=headers)
+                    continue
+                check=Request(API.removesuffix('stats/')+'me',headers=headers)
+                time.sleep(.5)
+                try:
+                    with build_opener(NoRedirect).open(check,timeout=15) as r:
+                        print("Account check HTTP",r.status,r.headers.get_content_type(),flush=True)
+                except HTTPError as exc:
+                    print("Account check HTTP",exc.code,exc.headers.get_content_type(),flush=True)
+                except (URLError,TimeoutError):
+                    print("Account check unavailable",flush=True)
+                raise SystemExit(f"stats/{route} returned 404. Previous data retained.") from None
             if error.code in (401,403):
                 raise SystemExit("Check email verification, token, site and Read statistics permission.") from None
             if error.code!=429 and error.code<500:
