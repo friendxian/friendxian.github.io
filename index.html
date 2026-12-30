@@ -47,20 +47,20 @@
     html {scrollbar-gutter:stable}
     html.project-open {overflow:hidden;overscroll-behavior:none}
     #projects .project-grid {grid-template-columns:minmax(0,1fr)}
-    #projects button.project-card {
+    :is(#projects,#blog) button.project-card {
       appearance:none;display:block;box-sizing:border-box;width:100%;min-width:0;min-height:114px;
       color:inherit;font:inherit;text-align:left;cursor:pointer;overflow-wrap:anywhere;scroll-margin-top:84px
     }
-    #projects .project-card:hover, #projects .project-card:focus-visible {
+    :is(#projects,#blog) .project-card:hover, :is(#projects,#blog) .project-card:focus-visible {
       transform:none;border-color:var(--luka-border);box-shadow:0 4px 16px var(--luka-card-shadow)
     }
-    #projects .project-head {line-height:1.45}
+    :is(#projects,#blog) .project-head {line-height:1.45}
     #projects .project-desc {display:block}
-    #projects .project-open-icon {
+    :is(#projects,#blog) .project-open-icon {
       color:var(--luka-accent-text);width:18px;height:18px;flex:none;transition:transform .2s ease
     }
-    #projects button:hover .project-open-icon {transform:translate(1px,-1px)}
-    #projects button:is(:hover,:focus-visible) .project-name {color:var(--luka-accent-text)}
+    :is(#projects,#blog) button:hover .project-open-icon {transform:translate(1px,-1px)}
+    :is(#projects,#blog) button:is(:hover,:focus-visible) .project-name {color:var(--luka-accent-text)}
     #project-modal {
       position:fixed;inset:0;margin:auto;padding:0;box-sizing:border-box;
       width:min(800px,calc(100vw - 48px));max-width:100%;
@@ -130,7 +130,7 @@
     #project-modal figure img {display:block;margin:auto;width:auto;max-width:100%;height:auto;border-radius:8px}
     #project-modal figcaption {color:var(--luka-secondary);font-size:13px;line-height:1.55;margin-top:10px;text-align:center}
     @media (max-width:600px) {
-      #projects button.project-card {padding:16px;min-height:0}
+      :is(#projects,#blog) button.project-card {padding:16px;min-height:0}
       #project-modal {width:calc(100vw - 24px);max-height:90vh;max-height:90dvh;border-radius:14px}
       #project-modal .modal-heading {padding:16px 14px 14px 20px;gap:10px}
       #project-modal h2 {font-size:22px}
@@ -173,7 +173,7 @@
       body.theme-luka .nav-right .nav-link {padding-inline:7px}
     }
   </style>
-</head>
+<style>#blog .project-name{font-weight:600;font-size:16px;color:var(--luka-heading)}#blog .project-desc{display:block}#blog .project-card{margin-bottom:24px}</style><style>#project-modal .blog-post-date {text-align:right;color:var(--luka-secondary);margin:1em 0 0}</style></head>
 
 <body id="top" class="theme-luka">
 
@@ -301,7 +301,14 @@
 
       <article class="extra-page" id="blog" tabindex="-1" aria-labelledby="blog-heading">
         <h2 class="section-title" id="blog-heading">Blog</h2>
-        <p class="empty-note">No posts yet.</p>
+        <button class="project-card featured" id="blog-hello" type="button" aria-haspopup="dialog" aria-controls="project-modal">
+          <span class="project-head"><span class="project-name">Hello, World!</span><svg class="icon project-open-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5H5v14h14v-3M13 5h6v6M19 5l-9 9"/></svg></span>
+          <time class="project-desc" datetime="2026-12-27">2026/12/27</time>
+        </button>
+        <template id="blog-hello-content"><p>Today, I launched my personal website!</p>
+          <p>I've always wanted to have a little corner of the internet to share my research, thoughts, and moments from my life. Beyond academic work, I hope this website will also become a place to record my growth, curiosity, and the things I love.</p>
+          <p>This is just the beginning. Let's see where this journey takes me!</p>
+        </template>
         <a class="back-home" href="#top">← Back to home</a>
       </article>
 
@@ -683,7 +690,7 @@
       let trigger = null;
       let startedOutside = false;
 
-      document.querySelectorAll('#projects button.project-card').forEach(card => {
+      document.querySelectorAll(':is(#projects,#blog) button.project-card').forEach(card => {
         card.addEventListener('click', () => {
           if (modal.open) return;
           trigger = card;
@@ -691,7 +698,14 @@
           const lead = document.createElement('p');
           lead.textContent = card.querySelector('.project-desc').textContent;
           const detail = document.getElementById(card.id + '-content');
-          modalContent.replaceChildren(lead, detail.content.cloneNode(true));
+          if (card.closest('#blog')) {
+            const dateLine = document.createElement('p');
+            dateLine.className = 'blog-post-date';
+            dateLine.append(card.querySelector('time').cloneNode(true));
+            modalContent.replaceChildren(detail.content.cloneNode(true), dateLine);
+          } else {
+            modalContent.replaceChildren(lead, detail.content.cloneNode(true));
+          }
           document.documentElement.classList.add('project-open');
           modal.showModal();
           modalContent.scrollTop = 0;
